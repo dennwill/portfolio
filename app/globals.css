@@ -118,6 +118,8 @@ html {
   body {
     @apply bg-background text-muted-foreground font-sans antialiased;
     letter-spacing: 0.01em;
+    /* set on body, not :root, because that's where next/font defines --font-dm-sans */
+    --toastify-font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   }
 
   h1,
