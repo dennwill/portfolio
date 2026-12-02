@@ -47,8 +47,8 @@ export default function InteractiveDotGrid() {
 
     const dotColor = (alpha: number) =>
       themeRef.current === "dark"
-        ? `rgba(255, 255, 255, ${alpha})`
-        : `rgba(15, 23, 42, ${alpha})`;
+        ? `rgba(240, 236, 230, ${alpha})`
+        : `rgba(15, 16, 18, ${alpha})`;
 
     const buildGrid = () => {
       const rect = container.getBoundingClientRect();

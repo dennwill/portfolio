@@ -7,6 +7,8 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Textarea } from "./ui/textarea";
+import Reveal from "./reveal";
+import Section from "./section";
 
 export default function Contact() {
   const [userInput, setUserInput] = useState({
@@ -68,73 +70,66 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-8 sm:py-12">
-      <div className="mx-auto max-w-3xl px-4 py-30 text-center w-3/4" id="contact-me">
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Get in Touch</h2>
-        <p className="mt-4 text-lg text-slate-500">
-          I&apos;d love to hear from you! Whether you have a question, a project idea, or just want to say hello, feel
-          free to reach out.
-        </p>
+    <Section
+      id="contact-me"
+      title="get in touch"
+      intro="I'd love to hear from you! Whether you have a question, a project idea, or just want to say hello, feel free to reach out."
+    >
+      <Reveal index={1}>
+        <form
+          onSubmit={handleSubmit}
+          className="grid gap-6 rounded-[1.25rem] border border-hairline bg-card/50 p-5 sm:grid-cols-2 md:rounded-[2rem] md:p-10"
+        >
+          <div>
+            <Label htmlFor="name">Name</Label>
+            <Input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Your Name"
+              className="mt-3 bg-background"
+              value={userInput.name}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-        <form className="mt-10" onSubmit={handleSubmit}>
-          <div className="grid grid-cols-1 gap-y-6 text-left">
-            <div>
-              <Label htmlFor="name" className="block text-sm font-medium leading-none">
-                Name
-              </Label>
-              <Input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="Your Name"
-                className="mt-2"
-                value={userInput.name}
-                onChange={handleChange}
-                required
-              />
-            </div>
+          <div>
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Your Email"
+              className="mt-3 bg-background"
+              value={userInput.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-            <div>
-              <Label htmlFor="email" className="block text-sm font-medium leading-none">
-                Email
-              </Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="Your Email"
-                className="mt-2"
-                value={userInput.email}
-                onChange={handleChange}
-                required
-              />
-            </div>
+          <div className="sm:col-span-2">
+            <Label htmlFor="message">Message</Label>
+            <Textarea
+              id="message"
+              name="message"
+              placeholder="Your Message"
+              className="mt-3 bg-background"
+              rows={5}
+              value={userInput.message}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-            <div>
-              <Label htmlFor="message" className="block text-sm font-medium leading-none">
-                Message
-              </Label>
-              <Textarea
-                id="message"
-                name="message"
-                placeholder="Your Message"
-                className="mt-2"
-                rows={4}
-                value={userInput.message}
-                onChange={handleChange}
-                required
-              />
-            </div>
-
-            <div>
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? "Sending..." : "Send Message"}
-              </Button>
-            </div>
+          <div className="sm:col-span-2">
+            <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={isSubmitting}>
+              {isSubmitting ? "sending..." : "send message"}
+            </Button>
           </div>
         </form>
-      </div>
-      <ToastContainer position="bottom-right" theme="colored" autoClose={5000} />
-    </section>
+      </Reveal>
+      <ToastContainer position="bottom-right" theme="dark" autoClose={5000} />
+    </Section>
   );
 }

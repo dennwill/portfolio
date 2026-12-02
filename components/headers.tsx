@@ -1,79 +1,67 @@
 import { Button } from "@/components/ui/button";
 import { FaDownload } from "react-icons/fa";
-import { Jost } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import InteractiveDotGrid from "@/components/interactive-dot-grid";
-import "animate.css";
 
-const jost = Jost({ subsets: ["latin"], weight: ["400", "700"] });
+const stagger = (i: number) => ({ animationDelay: `${0.1 + i * 0.2}s` });
 
 export default function Headers() {
   return (
-    <>
-      <div
-        className="relative flex flex-col items-center justify-center min-h-screen pt-20 pb-2 overflow-hidden bg-white dark:bg-gray-950"
-        id="home"
-      >
-        <div aria-hidden="true" className="absolute inset-0 z-0">
-          {/*A soft blue circle */}
-          <div className="absolute top-64 left-24 w-96 h-96 bg-blue-100 rounded-full opacity-20 blur-3xl"></div>
-          {/* Cursor-reactive dot grid */}
-          <InteractiveDotGrid />
+    <section id="home" className="relative flex min-h-[100svh] items-center overflow-hidden px-4 pt-28 pb-20 sm:px-6">
+      <div aria-hidden="true" className="absolute inset-0 z-0">
+        <InteractiveDotGrid />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "radial-gradient(ellipse 55% 65% at 22% 55%, var(--background) 25%, transparent 100%)",
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1290px]">
+        <div className="animate-rise" style={stagger(0)}>
+          <Image
+            src="/optimized/me2.webp"
+            alt="Dennis William"
+            width={112}
+            height={112}
+            priority
+            className="size-20 rounded-full object-cover ring-1 ring-hairline md:size-28"
+          />
         </div>
 
-        <div className="relative z-10 flex flex-col items-center justify-center text-center px-4">
-          <div className="p-[3px] rounded-full dark:bg-white drop-shadow-xl animate__animated animate__fadeInDown transition-transform duration-300 ease-out hover:scale-110">
-            <Image
-              src="/optimized/me2.webp"
-              alt="Dennis William"
-              width={200}
-              height={200}
-              className="rounded-full object-cover border-none"
-              style={{ display: "block" }}
-            />
-          </div>
-          <div className="flex flex-col items-center px-10 py-10 bg-[radial-gradient(ellipse_closest-side_at_center,_#ffffff_0%,_#ffffff_50%,_transparent_90%)] dark:bg-[radial-gradient(ellipse_closest-side_at_center,_#030712_0%,_#030712_50%,_transparent_90%)]">
-            <h1 className="font-bold text-2xl animate__animated animate__fadeInDown animate__delay-1s">
-              Hi, I&apos;m Dennis William
-            </h1>
-            <h3
-              className={`font-light text-2xl md:text-4xl mt-4 leading-snug ${"jost.className"} animate__animated animate__fadeInDown animate__delay-2s`}
-            >
-              Aspiring Software Engineering Undergraduate <br />
-              based in Indonesia.
-            </h3>
-            <span className="text-slate-500 mt-4 md:text-sm text-xs max-w-lg animate__animated animate__fadeInDown animate__delay-3s">
-              I am a Computer Science student and software engineering enthusiast with over 2 years of experience
-              designing and developing websites, web applications, mobile applications, and software systems.
-            </span>
-          </div>
+        <h1
+          className="animate-rise mt-10 max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)] font-medium tracking-[-0.045em]"
+          style={stagger(1)}
+        >
+          hi, i&apos;m <span className="cursor-blink text-coral">Dennis William</span>
+        </h1>
 
-          {/* Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 animate__animated animate__fadeIn animate__delay-4s">
-            <Button
-              variant="default"
-              size="lg"
-              className="cursor-pointer transition-transform duration-300 ease-out hover:scale-110 hover:bg-primary"
-            >
-              <Link href="/#contact-me">Contact me ↗</Link>
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="cursor-pointer transition-transform duration-300 ease-out hover:scale-110 bg-white dark:bg-gray-950 hover:bg-white dark:hover:bg-gray-950"
-            >
-              <a
-                href="/Dennis William - CV.pdf"
-                download="Dennis William - CV"
-                className="flex items-center justify-center gap-3"
-              >
-                Download my CV <FaDownload />
-              </a>
-            </Button>
-          </div>
+        <p
+          className="animate-rise mt-6 max-w-2xl font-display text-[clamp(1.375rem,2.6vw,2rem)] leading-snug text-foreground/90"
+          style={stagger(2)}
+        >
+          Aspiring Software Engineering Undergraduate based in Indonesia.
+        </p>
+
+        <p className="animate-rise mt-5 max-w-xl text-base leading-relaxed md:text-lg" style={stagger(3)}>
+          I am a Computer Science student and software engineering enthusiast with over 2 years of experience designing
+          and developing websites, web applications, mobile applications, and software systems.
+        </p>
+
+        <div className="animate-rise mt-10 flex flex-col gap-3 sm:flex-row" style={stagger(4)}>
+          <Button asChild size="lg">
+            <Link href="/#contact-me">contact me ↗</Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <a href="/DennisWilliam_CV.pdf" download="DennisWilliam_CV">
+              download my cv <FaDownload />
+            </a>
+          </Button>
         </div>
       </div>
-    </>
+    </section>
   );
 }

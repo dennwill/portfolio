@@ -13,16 +13,13 @@ export default function ProgressBar() {
       setScrollProgress(scrollPercent);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 h-1 bg-gray-200 dark:bg-gray-800 z-50">
-      <div
-        className="h-full bg-gradient-to-r from-[#ff6b6b] via-[#ee9ca7] to-[#d3a6ff] dark:from-[#f06292] dark:via-[#ba68c8] dark:to-[#9575cd] transition-all duration-300 ease-out"
-        style={{ width: `${scrollProgress}%` }}
-      ></div>
+    <div aria-hidden="true" className="fixed top-0 right-0 left-0 z-50 h-0.5">
+      <div className="h-full bg-primary" style={{ width: `${scrollProgress}%` }} />
     </div>
   );
 }

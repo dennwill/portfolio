@@ -1,70 +1,39 @@
-import Link from "next/link";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { Separator } from "./ui/separator";
+
+const socials = [
+  { label: "github", href: "https://github.com/dennwill", icon: FaGithub },
+  { label: "linkedin", href: "https://www.linkedin.com/in/dennis-william-a89a8015b/", icon: FaLinkedinIn },
+];
 
 export default function Footers() {
   return (
-    <>
-      <div className="w-full border-t dark:border-gray-800 bg-white dark:bg-gray-950">
-        <div className="hidden md:flex h-24 justify-center items-center gap-8 px-4">
-          <span className="text-sm lg:text-base">© 2026 Dennis William</span>
-          <Separator orientation="vertical" />
-          <span className="text-sm lg:text-base">denniswilliam1419@gmail.com</span>
-          <Separator orientation="vertical" />
-          <div className="flex flex-row gap-4">
-            <Link href="https://github.com/dennwill" target="_blank" rel="noopener noreferrer">
-              <FaGithub size={24} className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors" />
-            </Link>
-            <Link
-              href="https://www.linkedin.com/in/dennis-william-a89a8015b/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaLinkedinIn size={24} className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors" />
-            </Link>
-          </div>
-          <Separator orientation="vertical" />
-          <span className="text-xs lg:text-sm text-gray-600 dark:text-gray-400">Portfolio inspired by GreatStack</span>
+    <footer className="border-t border-border px-4 sm:px-6">
+      <div className="mx-auto flex max-w-[1290px] flex-col gap-8 py-10 text-sm font-light md:flex-row md:items-center md:justify-between md:py-12">
+        <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-8">
+          <span>© 2026 Dennis William</span>
+          <a
+            href="mailto:denniswilliam1419@gmail.com"
+            className="break-all text-foreground transition-colors duration-150 hover:text-coral"
+          >
+            denniswilliam1419@gmail.com
+          </a>
         </div>
 
-        <div className="md:hidden flex flex-col gap-4 px-4 py-6">
-          <div className="text-center">
-            <span className="text-xs sm:text-sm">© 2026 Dennis William</span>
-          </div>
-
-          <Separator />
-
-          <div className="text-center">
+        <nav aria-label="Social links" className="flex gap-6">
+          {socials.map(({ label, href, icon: Icon }) => (
             <a
-              href="mailto:denniswilliam1419@gmail.com"
-              className="text-xs sm:text-sm hover:text-sky-500 dark:hover:text-sky-400 transition-colors break-all"
-            >
-              denniswilliam1419@gmail.com
-            </a>
-          </div>
-
-          <Separator />
-
-          <div className="flex justify-center gap-6">
-            <Link href="https://github.com/dennwill" target="_blank" rel="noopener noreferrer">
-              <FaGithub size={20} className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors" />
-            </Link>
-            <Link
-              href="https://www.linkedin.com/in/dennis-william-a89a8015b/"
+              key={label}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
+              className="flex items-center gap-2 transition-colors duration-150 hover:text-foreground"
             >
-              <FaLinkedinIn size={20} className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors" />
-            </Link>
-          </div>
-
-          <Separator />
-
-          <div className="text-center">
-            <span className="text-xs text-slate-500">Portfolio inspired by GreatStack</span>
-          </div>
-        </div>
+              <Icon aria-hidden="true" size={16} />
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
-    </>
+    </footer>
   );
 }

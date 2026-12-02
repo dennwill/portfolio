@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
+import Logo from "./logo";
 
 export function MobileMenu({ links }: { links: { href: string; label: string }[] }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,27 +12,29 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
   return (
     <div className="md:hidden">
       <div className="flex items-center justify-between px-4 py-4">
-        <div className="text-lg font-bold">Portfolio</div>
-        <div className="flex items-center gap-2">
+        <Logo />
+        <div className="flex items-center gap-1">
           <ThemeToggle />
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 hover:text-sky-500 dark:hover:text-sky-400 transition-colors"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            className="p-2 text-muted-foreground transition-colors duration-150 hover:text-foreground"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
       {isOpen && (
-        <div className="bg-white/95 dark:bg-gray-950/95 backdrop-blur-sm border-t dark:border-gray-800">
-          <div className="flex flex-col gap-3 px-4 py-4">
+        <div className="border-t border-border bg-background/95 backdrop-blur-md">
+          <div className="flex flex-col px-4 py-2">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-2 text-sm"
+                className="border-b border-border py-4 font-display text-2xl text-foreground last:border-b-0"
               >
                 {link.label}
               </Link>

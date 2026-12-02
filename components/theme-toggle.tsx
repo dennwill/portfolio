@@ -8,11 +8,11 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="cursor-pointer p-2 hover:text-sky-500 transition-colors relative"
+      className="relative cursor-pointer p-2 text-muted-foreground transition-colors duration-150 hover:text-foreground"
       aria-label="Toggle Theme"
     >
-      <Moon size={20} className="hidden dark:block" />
-      <Sun size={20} className="block dark:hidden" />
+      <Moon size={18} className="hidden dark:block" />
+      <Sun size={18} className="block dark:hidden" />
     </button>
   );
 }

@@ -4,25 +4,23 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileMenu } from "./mobile-menu";
-
-// const jost = Jost({ subsets: ["latin"], weight: ["400", "700"] });
+import Logo from "./logo";
 
 export default function Navbar() {
   const links = [
-    { href: "/#home", label: "Home" },
-    { href: "/#about-me", label: "About Me" },
-    { href: "/#services", label: "Services" },
-    { href: "/#projects", label: "Projects" },
-    { href: "/#contact-me", label: "Contact Me" },
+    { href: "/#about-me", label: "about" },
+    { href: "/#services", label: "services" },
+    { href: "/#projects", label: "projects" },
+    { href: "/#contact-me", label: "contact" },
   ];
 
-  const [lineOpacity, setLineOpacity] = useState(0);
+  const [scrollOpacity, setScrollOpacity] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
       // Fully visible once the user has scrolled half a viewport past the hero.
       const threshold = window.innerHeight * 0.5;
-      setLineOpacity(Math.min(window.scrollY / threshold, 1));
+      setScrollOpacity(Math.min(window.scrollY / threshold, 1));
     };
 
     handleScroll();
@@ -31,47 +29,32 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav
-      className={`fixed top-0 w-full z-20 text-black dark:text-white transition-colors`}
-      style={{
-        boxShadow: `0 4px 6px -1px rgba(0, 0, 0, ${0.1 * lineOpacity}), 0 2px 4px -2px rgba(0, 0, 0, ${0.1 * lineOpacity})`,
-      }}
-    >
+    <nav className="fixed top-0 z-20 w-full">
       <div
-        className="absolute inset-0 bg-white/70 dark:bg-gray-950/70 backdrop-blur-xs"
-        style={{ opacity: lineOpacity }}
+        aria-hidden="true"
+        className="absolute inset-0 border-b border-border bg-background/80 backdrop-blur-md"
+        style={{ opacity: scrollOpacity }}
       />
 
-      <div className="relative z-10 hidden md:flex flex-row py-8 text-center justify-center px-4 items-center">
-        <div className="relative flex flex-row gap-6 items-center">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[160%] h-[500%] bg-[radial-gradient(ellipse_closest-side_at_center,_#ffffff_0%,_#ffffff_50%,_transparent_90%)] dark:bg-[radial-gradient(ellipse_closest-side_at_center,_#030712_0%,_#030712_50%,_transparent_90%)]"
-            style={{ opacity: 1 - lineOpacity }}
-          />
-          <div className="relative z-10 flex flex-row gap-6 items-center">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="hover:text-sky-500 dark:hover:text-sky-400 transition-colors text-sm lg:text-base"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <ThemeToggle />
-          </div>
+      <div className="relative z-10 mx-auto hidden max-w-[1290px] items-center justify-between px-6 py-6 md:flex">
+        <Logo />
+        <div className="flex items-center gap-8">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground lg:text-base"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <ThemeToggle />
         </div>
       </div>
 
       <div className="relative z-10">
         <MobileMenu links={links} />
       </div>
-
-      <div
-        className="absolute bottom-0 left-0 w-full h-px bg-gray-200 dark:bg-gray-800"
-        style={{ opacity: lineOpacity }}
-      />
     </nav>
   );
 }
